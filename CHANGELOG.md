@@ -5,6 +5,15 @@ What changed in each Hover release. Versions follow [Semantic Versioning](https:
 
 ## [Unreleased]
 
+## [5.2.2] - 2026-12-13
+
+Merged upstream through `c5de4c9` (nightly `v5.0.24`). Verified the macOS builds for
+Apple silicon and Intel and ran the packaged backend against stand-in agents on Apple silicon.
+
+- macOS and Linux: hold Ctrl to reach controls under the notch without opening the office.
+  Releasing Ctrl starts a new hover delay.
+- Windows: icons animate when their buttons gain hover or keyboard focus.
+
 ## [5.2.1] - 2026-11-09
 
 Merged upstream through `76f81a2` (206 commits), including the Windows C# host and shared
