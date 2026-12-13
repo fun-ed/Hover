@@ -157,6 +157,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if !notch.expanded {
             notch.hovered = inside
             guard inside else { hoverSince = nil; return }
+            // Ctrl restarts the dwell so the pointer can reach controls under the notch.
+            if NSEvent.modifierFlags.contains(.control) { notch.hovered = false; hoverSince = nil; return }
             // A pointer that stops just inside sends no more events: look again once the dwell is up.
             if hoverSince == nil {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.13) { [weak self] in

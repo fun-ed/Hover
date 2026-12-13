@@ -118,6 +118,25 @@ func TestHoverOpensAfterDwellAndClosesAfterGraceAndReArms(t *testing.T) {
 	}
 }
 
+func TestCtrlRestartsHoverDwell(t *testing.T) {
+	h := NewHover()
+	p := Pointer{InZone: true, HoverOpens: true}
+	if got := h.Poll(0, p); got != ActNone {
+		t.Fatalf("entered notch: got %v, want no action", got)
+	}
+	p.Held = true
+	if got := h.Poll(150, p); got != ActNone {
+		t.Fatalf("held Ctrl: got %v, want no action", got)
+	}
+	p.Held = false
+	if got := h.Poll(200, p); got != ActNone {
+		t.Fatalf("released Ctrl: got %v, want no action", got)
+	}
+	if got := h.Poll(350, p); got != ActPeek {
+		t.Fatalf("after dwell: got %v, want peek", got)
+	}
+}
+
 func TestZonesAndHitRegion(t *testing.T) {
 	if z := Zone(work, 1, Size{}); z != (Rect{850, 0, 1070, 6}) {
 		t.Fatal(z)
