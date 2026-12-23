@@ -80,7 +80,7 @@ func TestTheFixturesSessionsSitAtTheirDesks(t *testing.T) {
 		names = append(names, s.B.Name)
 		bubbles = append(bubbles, Bubble(s))
 	}
-	if !reflect.DeepEqual(names, []string{"Pip", "Juno", "Moss", "Nova", "Ada"}) {
+	if !reflect.DeepEqual(names, []string{"Andrej", "Vlad", "Moss", "Nova", "Ada"}) {
 		t.Fatal(names)
 	}
 	// bubbleFor, for each stage in the fixture.

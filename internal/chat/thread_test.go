@@ -70,12 +70,14 @@ func TestSelectAllCopiesWhatThePageCopies(t *testing.T) {
 		// (Claude's way), so the bot's name comes first, before its steps; a single step is
 		// its own row, never folded away; and a running turn's steps are open.
 		switch c.name {
+		case "done-rich":
+			page = strings.Replace(page, "\nJuno\n", "\nVlad\n", 1)
 		case "failed-steps-open":
 			page = strings.Replace(strings.Replace(page, "\nNova\n", "\n", 1), "11:55 AM\n", "11:55 AM\nNova\n", 1)
 		case "stopped":
 			page = strings.Replace(page, "Ada\n", "Ada\nSearched namespace Hover.Owl\n", 1)
 		case "working-live":
-			page += "\nPip\nRead 2 files\nsession.tsrefresh.ts"
+			page += "\nAndrej\nRead 2 files\nsession.tsrefresh.ts"
 		}
 		if got := th.SelectedText(); got != page {
 			t.Errorf("%s:\n got %q\nwant %q", c.name, got, page)

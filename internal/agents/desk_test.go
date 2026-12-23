@@ -1073,7 +1073,7 @@ func TestTheTilesSayWhatEachHoldsAndWhyOneIsGrey(t *testing.T) {
 	for _, x := range tiles {
 		titles = append(titles, fmt.Sprintf("%s %c", x.Title, x.Letter))
 	}
-	eqS(t, titles, []string{"Browser B", "Terminal T", "Files F", "Diff D", "Pull request P", "Linked pull requests L", "Agents A", "Screen S"}, "tiles")
+	eqS(t, titles, []string{"Browser B", "Terminal T", "Files F", "Diff D", "Pull request P", "Issues I", "Linked pull requests L", "Agents A", "Screen S"}, "tiles")
 	is(by(tiles, "terminal"), true, "", "2 commands")
 	is(by(tiles, "linked"), true, "", "1 mentioned")
 	is(by(tiles, "agents"), false, "Checking…", "None yet")

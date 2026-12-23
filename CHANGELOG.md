@@ -5,6 +5,16 @@ What changed in each Hover release. Versions follow [Semantic Versioning](https:
 
 ## [Unreleased]
 
+## [5.2.3] - 2026-12-23
+
+Merged upstream through `f5502ed` (nightly `v5.0.25`, 8 commits). Passed `gofmt`, `go vet`,
+`node --check`, CRLF checks, and the full Go test suite after updating retained test fixtures.
+Real-agent tasks and Windows/Linux runtime checks were not run.
+
+- Desk card adds an Issues tab (macOS and Windows).
+- Uses less memory when the office is closed and starts fewer programs at launch.
+- Renamed two office bots: Pip to Andrej and Juno to Vlad.
+
 ## [5.2.2] - 2026-12-13
 
 Merged upstream through `c5de4c9` (nightly `v5.0.24`). Verified the macOS builds for
